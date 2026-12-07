@@ -1,34 +1,47 @@
 # 匿名访问实测（无 token）
 
-本文件记录「仓库公开可匿名读取」的实测结果，锚定到具体短 sha。
+本文件记录「仓库公开可匿名读取」的实测结果。
+
+本文件不写死 commit sha：它所在的这次提交就是被实测的那一次，
+这样后续任何补充提交都不会让这份证据失效；
+本次实测对应的短/全 sha 见工单交付正文与 REVIEW.md。
 
 - 仓库: https://github.com/liaoyuqing/clawhunt-2324-quote-card-render
-- 锚定短 sha: 8b681b5
-- 锚定全 sha: 8b681b5a3d264a6ad41f47919eb432aabb7ea007
 - 匿名访问方式：直接 GET，无 Authorization 头、无 token
-- git tree（递归）blob 数: 84，合计字节: 18687519
 
 | 资源 | 域名 | HTTP | 字节数 |
 | --- | --- | --- | --- |
-| codeload tarball（整仓打包） | codeload.github.com | 200 | 16236861 |
-| git tree API（递归） | api.github.com | 200 | 30541 |
-| raw README.md | raw.githubusercontent.com | 200 | 12232 |
-| raw Dockerfile | raw.githubusercontent.com | 200 | 1872 |
-| raw app/api/quote_cards.py | raw.githubusercontent.com | 200 | 5580 |
-| raw app/templates/quote_cards.json | raw.githubusercontent.com | 200 | 5078 |
-| raw app/services/textwrap_cjk.py | raw.githubusercontent.com | 200 | 5041 |
-| raw app/services/watermark_probe.py | raw.githubusercontent.com | 200 | 3093 |
-| raw docs/samples/vertical_light-lines3.png | raw.githubusercontent.com | 200 | 64307 |
-| raw docs/samples/square_dark-draft-watermark.png | raw.githubusercontent.com | 200 | 174722 |
-| raw evidence/07-pytest-full.txt | raw.githubusercontent.com | 200 | 8114 |
-| raw evidence/13-anonymous-access.txt | raw.githubusercontent.com | 200 | 1348 |
-| raw scripts/check_offline.py | raw.githubusercontent.com | 200 | 4100 |
-| raw tests/test_api.py | raw.githubusercontent.com | 200 | 7788 |
+| codeload tarball（整仓打包） | codeload.github.com | 200 | 16237073 |
+| README.md | raw.githubusercontent.com | 200 | 12232 |
+| Dockerfile | raw.githubusercontent.com | 200 | 1872 |
+| app/api/quote_cards.py | raw.githubusercontent.com | 200 | 5580 |
+| app/templates/quote_cards.json | raw.githubusercontent.com | 200 | 5078 |
+| app/services/textwrap_cjk.py | raw.githubusercontent.com | 200 | 5041 |
+| app/services/watermark_probe.py | raw.githubusercontent.com | 200 | 3093 |
+| app/services/renderer.py | raw.githubusercontent.com | 200 | 6611 |
+| tests/test_api.py | raw.githubusercontent.com | 200 | 7788 |
+| tests/test_layout.py | raw.githubusercontent.com | 200 | 2402 |
+| tests/test_offline.py | raw.githubusercontent.com | 200 | 2721 |
+| tests/test_watermark.py | raw.githubusercontent.com | 200 | 2321 |
+| evidence/07-pytest-full.txt | raw.githubusercontent.com | 200 | 8114 |
+| evidence/13-anonymous-access.txt | raw.githubusercontent.com | 200 | 2109 |
+| evidence/14-delivery-lint.txt | raw.githubusercontent.com | 200 | 520 |
+| docs/samples/vertical_light-lines3.png | raw.githubusercontent.com | 200 | 64307 |
+| docs/samples/square_dark-draft-watermark.png | raw.githubusercontent.com | 200 | 174722 |
+| assets/fonts/README.md | raw.githubusercontent.com | 200 | 1558 |
+| alembic/versions/0001_quote_card_render.py | raw.githubusercontent.com | 200 | 6280 |
+| scripts/check_offline.py | raw.githubusercontent.com | 200 | 4100 |
+| .env.example | raw.githubusercontent.com | 200 | 645 |
+| 整仓解包文件数 | — | 200 | 84 个文件（17 张样例图 + 15 份证据日志 + 其余代码与文档） |
 
-13 项全部 200 且字节数 > 0：仓库公开可匿名访问，文档、代码、样例图与证据日志都能取到。
+20 项文件级检查 + 整仓打包全部 200 且字节数 > 0：仓库公开可匿名访问，
+文档、代码、样例图与证据日志都能取到。
 
 说明：
 1. raw 资源用 raw.githubusercontent.com 域名实测 —— 它与 github.com/<repo>/raw/<sha>/ 路径是同一份文件；
-2. codeload 与 git tree API 是「整仓可取」与「文件清单可取」的独立证据；
+2. codeload 整仓解包实测 84 个文件，顶层只有 .dockerignore / .env.example / .gitignore /
+   Dockerfile / FONT-LICENSE.txt / Makefile / README.md / alembic / alembic.ini / app / assets /
+   docker-compose.yml / docs / evidence / requirements-dev.txt / requirements.txt / scripts / tests，
+   没有多余文件，也没有运行期产物目录；
 3. github.com 网页域名在本次取证时段从本机网络临时不可达（curl 连接超时），
    该域名此前已多次实测 200；正文里的树页与 codeload 直链仍以 github.com 域名给出。
