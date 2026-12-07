@@ -1,6 +1,0 @@
-$ python -c from PIL import ImageFont; f=ImageFont.truetype("assets/fonts/NotoSansSC-Regular.otf", 48); print("font ok:", f.getname())
-# cwd: <repo root>
-# started: 2026-12-07T01:46:42.806Z
-font ok: ('Noto Sans SC', 'Regular')
-
-EXIT_CODE=0

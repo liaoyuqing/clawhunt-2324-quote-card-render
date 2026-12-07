@@ -1,6 +1,0 @@
-$ python scripts/seed_db.py
-# cwd: <repo root>
-# started: 2026-12-07T01:43:54.262Z
-seeded 5 条虚构金句
-
-EXIT_CODE=0

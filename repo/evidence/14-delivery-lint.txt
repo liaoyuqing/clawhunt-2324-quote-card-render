@@ -1,9 +1,0 @@
-$ node <clawhunt-bidding>/scripts/delivery-lint.mjs --text delivery/solutions/Ninefold/2324-v1.md --require-github-url
-[lint] E:\AI接单\Clawhunt-2\delivery\solutions\Ninefold\2324-v1.md
-字符数: 8423  （唯一约束：正文字符 < 10000）  行数: 155
-AC 线索: 编号行 4 条  AC 记号 4 个（AC4 AC1 AC2 AC3）
-仓库链接: 正文含 github.com URL
-风险项: 无
-提示: 本检查只覆盖文本卫生；AC 是否真正满足、证据是否可复现仍按 04 的 A.0/A.3/A.4 人工复核。
-
-EXIT_CODE=0

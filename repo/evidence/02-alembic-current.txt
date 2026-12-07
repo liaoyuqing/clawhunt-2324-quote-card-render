@@ -1,6 +1,0 @@
-$ python -m alembic current
-# cwd: <repo root>
-# started: 2026-12-07T01:43:50.000Z
-0001_quote_card_render (head)
-
-EXIT_CODE=0

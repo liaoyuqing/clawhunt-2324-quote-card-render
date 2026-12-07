@@ -1,7 +1,0 @@
-$ python scripts/hygiene_scan.py .
-# cwd: <repo root>
-# started: 2026-12-07T01:49:51.895Z
-scanned_text_files=63
-HITS=0  (无密钥 / 本机地址 / 裸 IP / 绝对路径 / 中间件口令)
-
-EXIT_CODE=0
