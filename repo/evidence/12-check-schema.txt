@@ -1,0 +1,11 @@
+$ python scripts/check_schema.py
+# cwd: <repo root>
+# started: 2026-12-07T01:48:06.565Z
+version: PostgreSQL 16.16 on x86_64-pc-linux-gnu
+  ip_outputs               cols=9   7字段=OK []
+  ip_output_versions       cols=11  7字段=OK []
+  ip_output_review_items   cols=12  7字段=OK []
+  ip_quote_card_renders    cols=16  7字段=OK []
+PASS: 4 张业务表都带统一的 7 个公共字段
+
+EXIT_CODE=0

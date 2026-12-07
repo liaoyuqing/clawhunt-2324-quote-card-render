@@ -1,0 +1,15 @@
+Noto Sans SC (Simplified Chinese)
+
+Copyright (c) 2014-2020 Adobe (http://www.adobe.com/).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES AND
+CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License
+Version 1.1 for the full text.
+
+The SIL Open Font License 1.1 full text is available at:
+https://scripts.sil.org/OFL
+
+Bundled font files in this directory:
+  - NotoSansSC-Regular.otf  (Noto Sans SC Regular, Version 2.002)
+  - NotoSansSC-Bold.otf     (Noto Sans SC Bold, Version 2.002)
