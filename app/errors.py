@@ -57,6 +57,16 @@ class ObjectNotFoundError(QuoteCardError):
     code = "OBJECT_NOT_FOUND"
 
 
+class InvalidObjectKeyError(QuoteCardError):
+    """对象键非法（路径穿越 / 绝对路径 / 空键）。
+
+    这类错误来自客户端提交的键，不是服务端故障，所以映射成 400 而不是 500。
+    """
+
+    status_code = 400
+    code = "INVALID_OBJECT_KEY"
+
+
 class StorageError(QuoteCardError):
     status_code = 500
     code = "STORAGE_ERROR"

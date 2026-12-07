@@ -188,6 +188,31 @@
 签名链接用 HMAC-SHA256（密钥来自 `QUOTE_CARD_SIGNING_SECRET`），默认有效期 3600 秒
 （1 小时，`QUOTE_CARD_URL_TTL_SECONDS` 可调）。取图时先校验签名再校验过期时间。
 
+## 取图路由的路径穿越防护
+
+`GET /api/ip/quote-cards/objects/{key}` 接收客户端提交的对象键，
+必须挡住它逃出存储根目录。校验分两层：
+
+1. **签名层**：`SignedUrlSigner.verify` 先验签（不匹配 403 `SIGNATURE_INVALID`，过期 410 `LINK_EXPIRED`）。
+2. **存储层**：`LocalFileObjectStorage._path` 把键解析成根目录内的真实路径，
+   依次拒绝空键、含 `..` 段的键、绝对路径键、带盘符的键，以及解析后仍不在根目录内的键。
+   这类错误来自客户端提交的键，不是服务端故障，因此映射成 **400 `INVALID_OBJECT_KEY`** 而不是 500。
+
+自检命令：
+
+    python scripts/check_object_key_safety.py
+    python -m pytest tests/test_object_key_safety.py -v
+
+每个用例都先用**有效签名**给同一个键签名再发请求，
+所以「被拒」只可能是存储层/路由层拒绝，而不是签名校验拒绝。
+
+| 用例 | 期望 |
+| --- | --- |
+| 相对路径穿越 `../` | 400 `INVALID_OBJECT_KEY` |
+| 绝对路径键（`/etc/passwd`、带盘符的路径） | 400 `INVALID_OBJECT_KEY` |
+| URL 编码穿越 `%2e%2e%2f` | 400 `INVALID_OBJECT_KEY` |
+| 正常键 | 200，取回 PNG 字节 |
+| （反向对照）签名不合法 | 403 `SIGNATURE_INVALID` |
 ## 字体打包（Docker）
 
 中文字体随镜像打包，运行期不联网下载。详细说明见 `assets/fonts/README.md`，
@@ -200,7 +225,19 @@
 
 ## 样例图
 
-`docs/samples/` 下是 12 张虚构金句卡（4 模板 × 3 行数），另有 4 张草稿水印版：
+`docs/samples/` 下是 12 张虚构金句卡（4 模板 × 3 行数）**加** 4 张草稿水印版，共 16 个文件。
+AC1 说的「12 张」指的就是那 12 张正式版；4 张草稿版是 AC2 的水印证据，不计入那 12 张。
+生成脚本会把两个数分开打印：
+
+    $ python scripts/render_samples.py --draft
+    templates: 4  line_variants: 3
+    final_total=12  (AC1 的金句卡数目 = 4 模板 × 3 行数)
+    draft_total=4  (草稿水印预览版，不计入 AC1 的 12 张)
+    total=16  (= final_total 12 + draft_total 4)
+    ALL ASSERTIONS PASSED: 正式版恰为 12 张且每张尺寸与模板参数一致
+
+脚本还会硬断言 `final_total == 12`，少一张或多一张都非零退出。
+
 
 - `vertical_light-lines1.png` / `lines2.png` / `lines3.png`
 - `vertical_dark-lines1.png` / `lines2.png` / `lines3.png`
@@ -265,7 +302,7 @@
 | `04-seed-db.txt` | `python scripts/seed_db.py` | 0 |
 | `05-render-samples.txt` | `python scripts/render_samples.py --draft` | 0 |
 | `06-check-offline.txt` | `python scripts/check_offline.py` | 0 |
-| `07-pytest-full.txt` | `python -m pytest tests/ -v`（64 passed） | 0 |
+| `07-pytest-full.txt` | `python -m pytest tests/ -q`（72 passed） | 0 |
 | `08-collect-evidence.txt` | `python scripts/collect_evidence.py` | 0 |
 | `09-hygiene-scan.txt` | `python scripts/hygiene_scan.py .` | 0 |
 | `10-font-packaging-check.txt` | 字体打包自检（与 Dockerfile 里同一条命令） | 0 |

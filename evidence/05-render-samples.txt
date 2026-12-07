@@ -1,7 +1,11 @@
 $ python scripts/render_samples.py --draft
 # cwd: <repo root>
-# started: 2026-12-07T01:43:56.900Z
-templates: 4  produced: 16
+# started: 2026-12-07T03:02:14.227Z
+templates: 4  line_variants: 3
+final_total=12  (AC1 的金句卡数目 = 4 模板 × 3 行数)
+draft_total=4  (草稿水印预览版，不计入 AC1 的 12 张)
+total=16  (= final_total 12 + draft_total 4)
+-- 正式版（AC1 的 12 张）--
   OK vertical_light-lines1.png size=1080x1440 expected=1080x1440 lines=1 font_size=92 bytes=40660
   OK vertical_light-lines2.png size=1080x1440 expected=1080x1440 lines=2 font_size=64 bytes=42952
   OK vertical_light-lines3.png size=1080x1440 expected=1080x1440 lines=3 font_size=48 bytes=64307
@@ -14,10 +18,11 @@ templates: 4  produced: 16
   OK square_dark-lines1.png size=1080x1080 expected=1080x1080 lines=1 font_size=88 bytes=36119
   OK square_dark-lines2.png size=1080x1080 expected=1080x1080 lines=2 font_size=60 bytes=37860
   OK square_dark-lines3.png size=1080x1080 expected=1080x1080 lines=3 font_size=60 bytes=68975
+-- 草稿水印版（4 张）--
   OK vertical_light-draft-watermark.png size=1080x1440 expected=1080x1440 mode=draft bytes=209886
   OK vertical_dark-draft-watermark.png size=1080x1440 expected=1080x1440 mode=draft bytes=201031
   OK square_light-draft-watermark.png size=1080x1080 expected=1080x1080 mode=draft bytes=163399
   OK square_dark-draft-watermark.png size=1080x1080 expected=1080x1080 mode=draft bytes=174722
-ALL ASSERTIONS PASSED: 每张样例图的尺寸与模板参数一致
+ALL ASSERTIONS PASSED: 正式版恰为 12 张且每张尺寸与模板参数一致
 
 EXIT_CODE=0

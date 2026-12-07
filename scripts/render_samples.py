@@ -1,10 +1,15 @@
 #!/usr/bin/env python
-"""生成 12 张虚构样例金句卡并断言尺寸。
+"""生成 12 张虚构样例金句卡（AC1）+ 4 张草稿水印版，并断言尺寸。
 
 用法：python scripts/render_samples.py [--out docs/samples] [--draft]
 
-产出：4 个模板 × 3 种行数 = 12 张 PNG；
-每张的像素尺寸必须与模板参数一致（脚本硬断言，失败即非零退出码）。
+产出构成（脚本开头会打印清楚，避免误读）：
+  final_total = 12  = 4 个模板 × 3 种行数  —— 这 12 张就是 AC1 的数目
+  draft_total =  4  = 4 个模板 × 1 种草稿预览版（带斜铺「草稿」水印）
+  total        = 16 = 12 final + 4 draft
+
+每张的像素尺寸必须与模板参数一致（脚本硬断言，失败即非零退出码）；
+final_total 必须恰为 12，否则同样非零退出。
 本脚本不连数据库、不发任何网络请求。
 """
 from __future__ import annotations
@@ -22,6 +27,11 @@ from PIL import Image  # noqa: E402
 from app.config import load_settings  # noqa: E402
 from app.services.renderer import QuoteCardRenderer  # noqa: E402
 from app.services.templates import TEMPLATE_IDS, TemplateRegistry  # noqa: E402
+
+# AC1 要求的数目：4 模板 × 3 行数 = 12 张正式版
+EXPECTED_FINAL_TOTAL = 12
+# 草稿预览版：4 模板 × 1 = 4 张（不计入 AC1 的 12 张）
+EXPECTED_DRAFT_TOTAL = 4
 
 # 4 模板 × 3 行数 = 12 张；文案全部虚构。
 LINE_SAMPLES = (
@@ -53,8 +63,11 @@ def main() -> int:
     renderer = QuoteCardRenderer(settings)
 
     failures = []
-    produced = 0
-    rows = []
+    final_rows = []
+    draft_rows = []
+    final_total = 0
+    draft_total = 0
+
     for template_id in TEMPLATE_IDS:
         template = registry.get(template_id)
         for expected_lines, text, name, title, program_ref in LINE_SAMPLES:
@@ -76,14 +89,14 @@ def main() -> int:
             expected_size = (template.width, template.height)
             ok_size = actual == expected_size
             ok_lines = result.line_count == expected_lines
-            produced += 1
+            final_total += 1
             status = "OK" if (ok_size and ok_lines) else "FAIL"
             if not (ok_size and ok_lines):
                 failures.append(
                     "%s: size %s != %s or lines %d != %d"
                     % (filename, actual, expected_size, result.line_count, expected_lines),
                 )
-            rows.append(
+            final_rows.append(
                 "%s %s size=%dx%d expected=%dx%d lines=%d font_size=%d bytes=%d"
                 % (status, filename, actual[0], actual[1], expected_size[0], expected_size[1], result.line_count, result.font_size, len(result.png_bytes)),
             )
@@ -107,23 +120,46 @@ def main() -> int:
                 actual = img.size
             expected_size = (template.width, template.height)
             ok = actual == expected_size
-            produced += 1
+            draft_total += 1
             if not ok:
                 failures.append("%s: size %s != %s" % (filename, actual, expected_size))
-            rows.append(
+            draft_rows.append(
                 "%s %s size=%dx%d expected=%dx%d mode=draft bytes=%d"
                 % ("OK" if ok else "FAIL", filename, actual[0], actual[1], expected_size[0], expected_size[1], len(result.png_bytes)),
             )
 
-    print("templates: %d  produced: %d" % (len(TEMPLATE_IDS), produced))
-    for row in rows:
+    # 先把数目讲清楚：AC1 的 12 张是 final_total，draft 的 4 张单独计。
+    print("templates: %d  line_variants: %d" % (len(TEMPLATE_IDS), len(LINE_SAMPLES)))
+    print("final_total=%d  (AC1 的金句卡数目 = %d 模板 × %d 行数)" % (final_total, len(TEMPLATE_IDS), len(LINE_SAMPLES)))
+    print("draft_total=%d  (草稿水印预览版，不计入 AC1 的 %d 张)" % (draft_total, EXPECTED_FINAL_TOTAL))
+    print("total=%d  (= final_total %d + draft_total %d)" % (final_total + draft_total, final_total, draft_total))
+    print("-- 正式版（AC1 的 %d 张）--" % final_total)
+    for row in final_rows:
         print("  " + row)
+    if draft_rows:
+        print("-- 草稿水印版（%d 张）--" % draft_total)
+        for row in draft_rows:
+            print("  " + row)
+
     if failures:
         print("FAILED %d 项:" % len(failures), file=sys.stderr)
         for item in failures:
             print("  - " + item, file=sys.stderr)
         return 1
-    print("ALL ASSERTIONS PASSED: 每张样例图的尺寸与模板参数一致")
+    if final_total != EXPECTED_FINAL_TOTAL:
+        print(
+            "FAILED: final_total=%d，AC1 要求恰为 %d 张（%d 模板 × %d 行数）"
+            % (final_total, EXPECTED_FINAL_TOTAL, len(TEMPLATE_IDS), len(LINE_SAMPLES)),
+            file=sys.stderr,
+        )
+        return 1
+    if draft_rows and draft_total != EXPECTED_DRAFT_TOTAL:
+        print(
+            "FAILED: draft_total=%d，预期 %d 张" % (draft_total, EXPECTED_DRAFT_TOTAL),
+            file=sys.stderr,
+        )
+        return 1
+    print("ALL ASSERTIONS PASSED: 正式版恰为 %d 张且每张尺寸与模板参数一致" % EXPECTED_FINAL_TOTAL)
     return 0
 
 

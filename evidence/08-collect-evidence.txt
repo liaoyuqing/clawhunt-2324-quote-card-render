@@ -1,7 +1,8 @@
 $ python scripts/collect_evidence.py
 # cwd: <repo root>
-# started: 2026-12-07T01:45:11.455Z
+# started: 2026-12-07T03:02:46.692Z
 === AC1: 12 张样例图尺寸（与模板参数比对）===
+  口径: AC1 统计的是 12 张正式版（4 模板 × 3 行数）；草稿水印版另计 4 张，不计入这 12 张
   OK     vertical_light-lines1.png          actual=1080x1440 expected=1080x1440 bytes=40660
   OK     vertical_light-lines2.png          actual=1080x1440 expected=1080x1440 bytes=42952
   OK     vertical_light-lines3.png          actual=1080x1440 expected=1080x1440 bytes=64307
@@ -15,6 +16,7 @@ $ python scripts/collect_evidence.py
   OK     square_dark-lines2.png             actual=1080x1080 expected=1080x1080 bytes=37860
   OK     square_dark-lines3.png             actual=1080x1080 expected=1080x1080 bytes=68975
   total=12 matched=12
+  ASSERT OK: final_total=12 == 12（AC1 的 12 张，全部尺寸与模板一致）
 
 === AC2: 草稿水印机器可读探测（正式版 vs 草稿版逐像素比较）===
   vertical_light 差异像素=137677 占比=0.0885 连通块=101 灰阶差异=143409 | 反向对照(正式版x2) has_watermark=False

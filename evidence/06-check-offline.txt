@@ -1,6 +1,6 @@
 $ python scripts/check_offline.py
 # cwd: <repo root>
-# started: 2026-12-07T01:43:59.793Z
+# started: 2026-12-07T03:02:16.716Z
 rendered vertical_light mode=final 1080x1440 bytes=42917
 rendered vertical_light mode=draft 1080x1440 bytes=215975
 rendered vertical_dark  mode=final 1080x1440 bytes=43205

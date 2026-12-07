@@ -15,7 +15,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from ..errors import LinkExpiredError, ObjectNotFoundError, SignatureInvalidError, StorageError
+from ..errors import (
+    InvalidObjectKeyError,
+    LinkExpiredError,
+    ObjectNotFoundError,
+    SignatureInvalidError,
+    StorageError,
+)
 
 
 @dataclass(frozen=True)
@@ -46,10 +52,35 @@ class LocalFileObjectStorage(ObjectStorage):
         self.root.mkdir(parents=True, exist_ok=True)
 
     def _path(self, key: str) -> Path:
-        safe = key.replace("\\", "/").lstrip("/")
-        if ".." in safe.split("/"):
-            raise StorageError("非法的对象键")
-        return self.root / safe
+        """把对象键解析成根目录内的真实路径，挡掉路径穿越。
+
+        依次拒绝：
+        1. 空键；
+        2. 归一化后含 ".." 段（quote-cards/../../.env）；
+        3. 归一化后是绝对路径或带盘符（/etc/passwd、C:/Windows/win.ini）；
+        4. 解析后真实路径仍不在 root 之内（兜底）。
+        """
+        if not key or not key.strip():
+            raise InvalidObjectKeyError("非法的对象键：键为空")
+        safe = key.replace("\\", "/")
+        segments = [seg for seg in safe.split("/") if seg not in ("", ".")]
+        if any(seg == ".." for seg in segments):
+            raise InvalidObjectKeyError("非法的对象键：键中包含路径穿越片段")
+        if safe.startswith("/"):
+            raise InvalidObjectKeyError("非法的对象键：键不能是绝对路径")
+        if len(safe) >= 2 and safe[1] == ":":
+            raise InvalidObjectKeyError("非法的对象键：键不能带盘符")
+        if not segments:
+            raise InvalidObjectKeyError("非法的对象键：键为空")
+        target = self.root.joinpath(*segments)
+        root_resolved = self.root.resolve()
+        try:
+            resolved = target.resolve()
+        except OSError as exc:
+            raise InvalidObjectKeyError("非法的对象键：无法解析路径") from exc
+        if resolved != root_resolved and root_resolved not in resolved.parents:
+            raise InvalidObjectKeyError("非法的对象键：键解析后超出存储根目录")
+        return target
 
     def put(self, key: str, data: bytes, content_type: str = "image/png") -> StoredObject:
         target = self._path(key)

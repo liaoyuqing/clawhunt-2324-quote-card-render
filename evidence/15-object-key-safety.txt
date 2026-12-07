@@ -1,0 +1,15 @@
+$ python scripts/check_object_key_safety.py
+# cwd: <repo root>
+# started: 2026-12-07T03:03:51.895Z
+=== 取图路由的路径穿越防护（每个 key 都用有效签名，证明确系存储层拒绝）===
+  a) 相对路径穿越 ../                      HTTP 400  code=INVALID_OBJECT_KEY  message=非法的对象键：键中包含路径穿越片段
+  b) 绝对路径 /etc/passwd                HTTP 400  code=INVALID_OBJECT_KEY  message=非法的对象键：键不能是绝对路径
+  b) 绝对路径 C:/Windows/win.ini         HTTP 400  code=INVALID_OBJECT_KEY  message=非法的对象键：键不能带盘符
+  c) URL 编码穿越 %2e%2e%2f              HTTP 400  code=INVALID_OBJECT_KEY  message=非法的对象键：键中包含路径穿越片段
+  c) URL 编码绝对路径 %2fetc%2fpasswd      HTTP 400  code=INVALID_OBJECT_KEY  message=非法的对象键：键不能是绝对路径
+  d) 正常 key                          HTTP 200  content-type=image/png  bytes=38  png_ok=True
+  e) 签名不合法                           HTTP 403  code=SIGNATURE_INVALID
+
+PASS: 穿越键 / 绝对路径键 / URL 编码穿越 全部 400 INVALID_OBJECT_KEY；正常键 200 取到 PNG；签名不合法 403
+
+EXIT_CODE=0
