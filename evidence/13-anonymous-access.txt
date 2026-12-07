@@ -1,15 +1,15 @@
 # 匿名访问实测（无 token）
 
 - 仓库: https://github.com/liaoyuqing/clawhunt-2324-quote-card-render
-- 短 sha: ac6850a
-- 全 sha: ac6850ab5a1f7b7e05c4445715c6170f5e626d63
-- git tree（递归）blob 数: 81，合计字节: 18684765
+- 短 sha: ae84723
+- 全 sha: ae847237e5873e09d035019b145b2755b8caead8
+- git tree（递归）blob 数: 82，合计字节: 18685723
 
 | 资源 | HTTP | 字节数 |
 | --- | --- | --- |
-| codeload tarball (short sha) | 200 | 16235512 |
-| repo tree page (short sha) | 200 | 330177 |
-| repo root page | 200 | 327174 |
+| codeload tarball (short sha) | 200 | 16236011 |
+| repo tree page (short sha) | 200 | 330584 |
+| repo root page | 200 | 327567 |
 | raw README.md | 200 | 12232 |
 | raw Dockerfile | 200 | 1872 |
 | raw app/api/quote_cards.py | 200 | 5580 |
@@ -17,7 +17,7 @@
 | raw docs/samples/vertical_light-lines3.png | 200 | 64307 |
 | raw docs/samples/square_dark-draft-watermark.png | 200 | 174722 |
 | raw evidence/07-pytest-full.txt | 200 | 8039 |
-| raw evidence/06-check-offline.txt | 200 | 677 |
+| raw evidence/13-anonymous-access.txt | 200 | 958 |
 | raw scripts/check_offline.py | 200 | 4100 |
 
-全部 200 且字节数 > 0，表示仓库公开可匿名访问，且短 sha 指向的内容可取。
+全部 200 且字节数 > 0，表示仓库公开可匿名访问，短 sha 指向的内容可取。
