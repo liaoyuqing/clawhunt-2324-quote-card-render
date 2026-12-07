@@ -1,0 +1,5 @@
+$ python -m alembic upgrade head
+# cwd: <repo root>
+# started: 2026-12-07T01:43:52.111Z
+
+EXIT_CODE=0

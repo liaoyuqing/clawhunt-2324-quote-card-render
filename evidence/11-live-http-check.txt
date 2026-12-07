@@ -1,0 +1,63 @@
+$ python scripts/live_http_check.py
+# cwd: <repo root>
+# started: 2026-12-07T01:48:45.587Z
+starting uvicorn on port 56804
+healthz: HTTP 200 {"status":"ok","service":"quote-card-renderer","version":"1.0.0"}
+templates: HTTP 200 -> [{"template_id": "vertical_light", "width": 1080, "height": 1440}, {"template_id": "vertical_dark", "width": 1080, "height": 1440}, {"template_id": "square_light", "width": 1080, "height": 1080}, {"template_id": "square_dark", "width": 1080, "height": 1080}]
+------------------------------------------------------------
+case: approved-1line-vertical_light
+  HTTP 200  code=(无)
+  mode=final
+  template_id=vertical_light
+  image_key=quote-cards/11111111-1111-4111-8111-111111111111/20261207/ea23bfec-9cf0-4ac9-bfc6-9d7fd48ed076-vertical_light-final.png
+  width=1080
+  height=1440
+  line_count=1
+  review_status=approved
+  expires_at=2026-12-07T02:48:56+00:00
+  fetch image: HTTP 200 bytes=40902 content-type=None
+------------------------------------------------------------
+case: approved-2line-square_light
+  HTTP 200  code=(无)
+  mode=final
+  template_id=square_light
+  image_key=quote-cards/11111111-1111-4111-8111-111111111111/20261207/7aacceea-ba6d-4642-ba32-d950bd51be93-square_light-final.png
+  width=1080
+  height=1080
+  line_count=2
+  review_status=approved
+  expires_at=2026-12-07T02:49:01+00:00
+  fetch image: HTTP 200 bytes=37310 content-type=None
+------------------------------------------------------------
+case: approved-3line-vertical_dark
+  HTTP 200  code=(无)
+  mode=final
+  template_id=vertical_dark
+  image_key=quote-cards/11111111-1111-4111-8111-111111111111/20261207/8658e9a8-090c-4a1c-8c26-d5d1a65c0e34-vertical_dark-final.png
+  width=1080
+  height=1440
+  line_count=3
+  review_status=approved
+  expires_at=2026-12-07T02:49:06+00:00
+  fetch image: HTTP 200 bytes=63403 content-type=None
+------------------------------------------------------------
+case: pending-draft-square_dark
+  HTTP 200  code=(无)
+  mode=draft
+  template_id=square_dark
+  image_key=quote-cards/11111111-1111-4111-8111-111111111111/20261207/0b6e9567-f347-46e4-950f-762b6609be1a-square_dark-draft.png
+  width=1080
+  height=1080
+  line_count=1
+  review_status=pending
+  expires_at=2026-12-07T02:49:12+00:00
+  fetch image: HTTP 200 bytes=176394 content-type=None
+------------------------------------------------------------
+case: too-long-422-TEXT_TOO_LONG
+  HTTP 422  code=TEXT_TOO_LONG
+  detail={"max_lines": 3, "min_font_size": 34, "required_lines": 5, "text_length": 117}
+  message=正文在 3 行内排不下（最小字号 34px 需要 5 行）
+------------------------------------------------------------
+RESULT: PASS
+
+EXIT_CODE=0
