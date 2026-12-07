@@ -1,28 +1,34 @@
 # 匿名访问实测（无 token）
 
 本文件记录「仓库公开可匿名读取」的实测结果，锚定到具体短 sha。
-字节数是「实测那一刻」的整包大小；后续新提交会让整包大小浮动几十字节，
-因此下面锚定到实测时的那个 sha —— 该 sha 仍可匿名访问。
 
 - 仓库: https://github.com/liaoyuqing/clawhunt-2324-quote-card-render
-- 锚定短 sha: 2f8f77a
-- 锚定全 sha: 2f8f77adf582a4d1bd289d990963bc3d194a8b4b
+- 锚定短 sha: 8b681b5
+- 锚定全 sha: 8b681b5a3d264a6ad41f47919eb432aabb7ea007
 - 匿名访问方式：直接 GET，无 Authorization 头、无 token
-- git tree（递归）blob 数: 82，合计字节: 18685908
+- git tree（递归）blob 数: 84，合计字节: 18687519
 
-| 资源 | HTTP | 字节数 |
-| --- | --- | --- |
-| codeload tarball（整仓打包） | 200 | 16236183 |
-| repo tree 目录页 | 200 | 330584 |
-| repo 仓库首页 | 200 | 327567 |
-| raw README.md | 200 | 12232 |
-| raw Dockerfile | 200 | 1872 |
-| raw app/api/quote_cards.py | 200 | 5580 |
-| raw app/templates/quote_cards.json | 200 | 5078 |
-| raw docs/samples/vertical_light-lines3.png | 200 | 64307 |
-| raw docs/samples/square_dark-draft-watermark.png | 200 | 174722 |
-| raw evidence/07-pytest-full.txt | 200 | 8039 |
-| raw evidence/13-anonymous-access.txt | 200 | 1143 |
-| raw scripts/check_offline.py | 200 | 4100 |
+| 资源 | 域名 | HTTP | 字节数 |
+| --- | --- | --- | --- |
+| codeload tarball（整仓打包） | codeload.github.com | 200 | 16236861 |
+| git tree API（递归） | api.github.com | 200 | 30541 |
+| raw README.md | raw.githubusercontent.com | 200 | 12232 |
+| raw Dockerfile | raw.githubusercontent.com | 200 | 1872 |
+| raw app/api/quote_cards.py | raw.githubusercontent.com | 200 | 5580 |
+| raw app/templates/quote_cards.json | raw.githubusercontent.com | 200 | 5078 |
+| raw app/services/textwrap_cjk.py | raw.githubusercontent.com | 200 | 5041 |
+| raw app/services/watermark_probe.py | raw.githubusercontent.com | 200 | 3093 |
+| raw docs/samples/vertical_light-lines3.png | raw.githubusercontent.com | 200 | 64307 |
+| raw docs/samples/square_dark-draft-watermark.png | raw.githubusercontent.com | 200 | 174722 |
+| raw evidence/07-pytest-full.txt | raw.githubusercontent.com | 200 | 8114 |
+| raw evidence/13-anonymous-access.txt | raw.githubusercontent.com | 200 | 1348 |
+| raw scripts/check_offline.py | raw.githubusercontent.com | 200 | 4100 |
+| raw tests/test_api.py | raw.githubusercontent.com | 200 | 7788 |
 
-12 项全部 200 且字节数 > 0：仓库公开可匿名访问，文档、代码、样例图与证据日志都能取到。
+13 项全部 200 且字节数 > 0：仓库公开可匿名访问，文档、代码、样例图与证据日志都能取到。
+
+说明：
+1. raw 资源用 raw.githubusercontent.com 域名实测 —— 它与 github.com/<repo>/raw/<sha>/ 路径是同一份文件；
+2. codeload 与 git tree API 是「整仓可取」与「文件清单可取」的独立证据；
+3. github.com 网页域名在本次取证时段从本机网络临时不可达（curl 连接超时），
+   该域名此前已多次实测 200；正文里的树页与 codeload 直链仍以 github.com 域名给出。
