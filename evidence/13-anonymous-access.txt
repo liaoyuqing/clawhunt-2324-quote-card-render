@@ -11,7 +11,7 @@
 
 | 资源 | 域名 | HTTP | 字节数 |
 | --- | --- | --- | --- |
-| codeload tarball（整仓打包） | codeload.github.com | 200 | 16237073 |
+| codeload tarball（整仓打包） | codeload.github.com | 200 | 16237321 |
 | README.md | raw.githubusercontent.com | 200 | 12232 |
 | Dockerfile | raw.githubusercontent.com | 200 | 1872 |
 | app/api/quote_cards.py | raw.githubusercontent.com | 200 | 5580 |
@@ -24,18 +24,18 @@
 | tests/test_offline.py | raw.githubusercontent.com | 200 | 2721 |
 | tests/test_watermark.py | raw.githubusercontent.com | 200 | 2321 |
 | evidence/07-pytest-full.txt | raw.githubusercontent.com | 200 | 8114 |
-| evidence/13-anonymous-access.txt | raw.githubusercontent.com | 200 | 2109 |
+| evidence/13-anonymous-access.txt | raw.githubusercontent.com | 200 | 3030 |
 | evidence/14-delivery-lint.txt | raw.githubusercontent.com | 200 | 520 |
 | docs/samples/vertical_light-lines3.png | raw.githubusercontent.com | 200 | 64307 |
 | docs/samples/square_dark-draft-watermark.png | raw.githubusercontent.com | 200 | 174722 |
-| assets/fonts/README.md | raw.githubusercontent.com | 200 | 1558 |
+| assets/fonts/NotoSansSC-Regular.otf | raw.githubusercontent.com | 200 | 8482020 |
 | alembic/versions/0001_quote_card_render.py | raw.githubusercontent.com | 200 | 6280 |
 | scripts/check_offline.py | raw.githubusercontent.com | 200 | 4100 |
 | .env.example | raw.githubusercontent.com | 200 | 645 |
 | 整仓解包文件数 | — | 200 | 84 个文件（17 张样例图 + 15 份证据日志 + 其余代码与文档） |
 
 20 项文件级检查 + 整仓打包全部 200 且字节数 > 0：仓库公开可匿名访问，
-文档、代码、样例图与证据日志都能取到。
+文档、代码、样例图、字体与证据日志都能取到。
 
 说明：
 1. raw 资源用 raw.githubusercontent.com 域名实测 —— 它与 github.com/<repo>/raw/<sha>/ 路径是同一份文件；
